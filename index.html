@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dẫn Xuất Acid Carboxylic</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Source+Serif+4:ital,wght@0,300;0,600;1,300&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:       #1a1a2e;
+    --bg:        #f7f6f2;
+    --paper:     #ffffff;
+    --accent:    #2563a8;
+    --accent2:   #c0392b;
+    --accent3:   #27ae60;
+    --muted:     #6b7280;
+    --rule:      #dde1e9;
+    --highlight: #eef4ff;
+    --tag-bg:    #e8f0fe;
+  }
+
+  body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--ink);
+    display: flex; align-items: center; gap: 0;
+    overflow-x: auto;
+    border-bottom: 3px solid var(--accent);
+  }
+  nav a {
+    color: #cbd5e1; text-decoration: none;
+    padding: 14px 18px; font-size: 12px; font-weight: 600;
+    letter-spacing: .06em; text-transform: uppercase;
+    white-space: nowrap; border-right: 1px solid #2d3748;
+    transition: background .15s, color .15s;
+  }
+  nav a:hover { background: var(--accent); color: #fff; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    color: #fff;
+    padding: 72px 48px 56px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: 'RCO'; position: absolute; right: -20px; top: -30px;
+    font-size: 200px; font-weight: 700; color: rgba(255,255,255,.04);
+    font-family: 'Source Serif 4', serif; pointer-events: none;
+  }
+  .hero-label {
+    font-size: 11px; font-weight: 700; letter-spacing: .18em;
+    text-transform: uppercase; color: #93c5fd; margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Source Serif 4', serif;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    font-weight: 600; line-height: 1.15; margin-bottom: 28px;
+  }
+  .hero-sub { font-size: 13.5px; color: #cbd5e1; margin-bottom: 8px; }
+  .hero-objectives {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 14px; margin-top: 32px;
+  }
+  .hero-obj {
+    background: rgba(255,255,255,.07);
+    border-left: 3px solid var(--accent);
+    padding: 14px 16px; border-radius: 0 6px 6px 0;
+    font-size: 13.5px; line-height: 1.5;
+  }
+
+  /* ── LAYOUT ── */
+  main { max-width: 1100px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* ── SECTION ── */
+  .section { margin-top: 64px; scroll-margin-top: 60px; }
+  .section-header {
+    display: flex; align-items: center; gap: 14px;
+    border-bottom: 2px solid var(--rule);
+    padding-bottom: 12px; margin-bottom: 32px;
+  }
+  .section-num {
+    background: var(--accent); color: #fff;
+    font-size: 11px; font-weight: 700; letter-spacing: .1em;
+    padding: 4px 10px; border-radius: 4px;
+  }
+  .section-header h2 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.7rem; font-weight: 600;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+  }
+  .card h3 {
+    font-weight: 700; color: var(--accent);
+    margin-bottom: 12px; text-transform: uppercase; letter-spacing: .05em;
+    font-size: 12px;
+  }
+  .card h4.sub {
+    font-size: 13.5px; font-weight: 700; color: var(--accent2);
+    margin: 18px 0 8px; text-transform: none; letter-spacing: 0;
+  }
+  .card p { margin-bottom: 10px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* ── DERIVATIVE TABLE ── */
+  .ion-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .ion-table th {
+    background: var(--ink); color: #fff;
+    padding: 10px 14px; text-align: left; font-weight: 600;
+  }
+  .ion-table td { padding: 9px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .ion-table tr:nth-child(even) td { background: #f9fafb; }
+  .ion-table .group-cell { font-weight: 700; color: var(--accent2); text-align: center; }
+  .ion-table .reagent { font-family: monospace; color: var(--accent); }
+  .tag {
+    display: inline-block; background: var(--tag-bg); color: var(--accent);
+    font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 100px;
+    margin: 2px;
+  }
+
+  /* ── CLASSIFY / REACTIVITY GRID ── */
+  .classify-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr));
+    gap: 14px; margin-top: 4px;
+  }
+  .classify-card {
+    background: var(--paper); border: 1px solid var(--rule);
+    border-top: 4px solid var(--accent);
+    border-radius: 8px; padding: 18px 20px;
+  }
+  .classify-card h4 { font-size: 12.5px; font-weight: 700; margin-bottom: 6px; }
+  .classify-card .range { font-size: 15px; font-weight: 700; color: var(--accent); font-family: monospace; }
+  .classify-card .unit { font-size: 11px; color: var(--muted); margin-top:4px; }
+
+  /* ── METHOD BLOCK ── */
+  .method-block { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+  .method-pill {
+    background: var(--highlight); border: 1px solid #c7d9f5;
+    border-radius: 8px; padding: 14px 20px; flex: 1; min-width: 200px;
+  }
+  .method-pill .label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .method-pill .name { font-size: 15px; font-weight: 700; margin-top: 4px; font-family: monospace; }
+  .method-pill .desc { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+
+  /* ── INSTRUMENT TABLE ── */
+  .inst-table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  .inst-table th { background: #1e3a5f; color:#fff; padding:10px 16px; text-align:left; }
+  .inst-table td { padding:9px 16px; border-bottom:1px solid var(--rule); }
+  .inst-table tr:hover td { background: var(--highlight); }
+  .phys-val { font-family: monospace; color: var(--accent2); font-weight: 700; }
+
+  /* ── PROCESS ── */
+  .process { display: flex; flex-direction: column; gap: 0; }
+  .process-step {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding: 20px 0; border-bottom: 1px dashed var(--rule);
+  }
+  .process-step:last-child { border-bottom: none; }
+  .step-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--accent); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px; flex-shrink: 0; margin-top: 2px;
+  }
+  .step-content h4 { font-weight: 700; margin-bottom: 4px; }
+  .step-content ul { padding-left: 16px; font-size: 13.5px; color: var(--muted); }
+  .step-content ul li { margin-bottom: 3px; }
+
+  /* ── FORMULA / REACTION BOX ── */
+  .formula-box {
+    background: #0f172a; color: #e2e8f0;
+    border-radius: 10px; padding: 24px 28px; margin: 16px 0;
+    font-family: monospace; font-size: 14px; overflow-x: auto;
+  }
+  .formula-box .formula-row { margin-bottom: 10px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .formula-box .formula-row:last-child { margin-bottom: 0; }
+  .formula-box .sym { color: #7dd3fc; font-weight: 700; }
+  .formula-box .eq { color: #94a3b8; }
+  .formula-box .excel { background:#1e3a5f; color:#93c5fd; padding:2px 8px; border-radius:4px; font-size:12px; }
+
+  /* Reaction scheme: reactants --reagent--> products */
+  .rxn {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    font-family: monospace; font-size: 14px; margin: 10px 0;
+  }
+  .rxn .struct {
+    background: #16213e; color: #f1f5f9; border: 1px solid #2d3f66;
+    padding: 8px 12px; border-radius: 6px; white-space: nowrap;
+  }
+  .rxn .plus { color: #94a3b8; font-weight: 700; }
+  .rxn .arrow {
+    display: flex; flex-direction: column; align-items: center;
+    min-width: 70px; color: #7dd3fc; font-size: 11px;
+  }
+  .rxn .arrow .line { width: 100%; height: 2px; background: #7dd3fc; position: relative; margin: 3px 0; }
+  .rxn .arrow .line::after {
+    content: ''; position: absolute; right: -1px; top: -4px;
+    border: 5px solid transparent; border-left-color: #7dd3fc;
+  }
+  .rxn .label-top, .rxn .label-bot { white-space: nowrap; }
+
+  .error-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+    gap: 16px; margin-top: 8px;
+  }
+  .error-card { border-radius: 10px; padding: 22px 24px; border-left: 5px solid; }
+  .error-card.random { background: #fef3c7; border-color: #f59e0b; }
+  .error-card.systematic { background: #fee2e2; border-color: var(--accent2); }
+  .error-card.gross { background: #d1fae5; border-color: var(--accent3); }
+  .error-card h4 { font-weight: 700; margin-bottom: 8px; font-size: 14px; }
+  .error-card p { font-size: 13px; line-height: 1.55; }
+
+  .test-table { width:100%; border-collapse:collapse; font-size:13px; }
+  .test-table th { background: #1e3a5f; color:#fff; padding:8px 12px; text-align:center; }
+  .test-table td { padding:7px 12px; border:1px solid var(--rule); text-align:center; }
+  .test-table .k-col { font-weight:700; color: var(--accent); background: var(--highlight); }
+
+  .decision-box { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+  .decision { flex: 1; min-width: 200px; padding: 14px 18px; border-radius: 8px; font-size: 13.5px; font-weight: 600; }
+  .decision.keep { background: #d1fae5; border: 1px solid #6ee7b7; color: #065f46; }
+  .decision.reject { background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; }
+
+  .prog-table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  .prog-table th { background: var(--ink); color:#fff; padding:10px 16px; text-align:left; }
+  .prog-table td { padding:9px 16px; border-bottom:1px solid var(--rule); }
+  .prog-table tr:nth-child(even) td { background:#f9fafb; }
+  .prog-table .mono { font-family: monospace; color: var(--accent); }
+  .gv { font-style: italic; color: var(--muted); font-size: 12.5px; }
+
+  footer { background: var(--ink); color: #94a3b8; text-align: center; padding: 28px; font-size: 12.5px; margin-top: 0; }
+
+  .step-list { counter-reset: step; list-style: none; padding: 0; }
+  .step-list li {
+    counter-increment: step; display: flex; gap: 14px; align-items: flex-start;
+    padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 14px;
+  }
+  .step-list li::before {
+    content: counter(step); background: var(--accent); color: #fff;
+    width: 26px; height: 26px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 12px; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .note { font-size: 12.5px; color: var(--muted); font-style: italic; margin-top: 6px; }
+
+  .example-tag {
+    display:inline-block; background:#fff7ed; border:1px solid #fed7aa; color:#9a3412;
+    font-size:11.5px; font-weight:700; padding:3px 10px; border-radius:6px; margin-bottom:8px;
+  }
+
+  .priority-chain {
+    display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-family:monospace;
+    font-size:13.5px; margin-top:10px;
+  }
+  .priority-chain .grp {
+    background: var(--highlight); border:1px solid #c7d9f5; padding:6px 12px; border-radius:6px;
+    font-weight:700; color: var(--accent);
+  }
+  .priority-chain .gt { color: var(--accent2); font-weight:700; }
+
+  @media (max-width: 640px) {
+    .hero { padding: 40px 20px; }
+    main { padding: 0 14px 60px; }
+    .card { padding: 18px; }
+    .rxn { font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#tong-quan">Tổng Quan</a>
+  <a href="#ester">Ester</a>
+  <a href="#amide">Amide</a>
+  <a href="#nitrile">Nitrile</a>
+  <a href="#acid-halide">Acid Halide</a>
+  <a href="#anhydride">Anhydride</a>
+  <a href="#carbonic">DX Acid Carbonic</a>
+  <a href="#danh-phap-da-chuc">Đa Nhóm Chức</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-label">Hóa Học Hữu Cơ · Nhóm Chức Carbonyl</div>
+  <h1>Dẫn Xuất<br>Acid Carboxylic</h1>
+  <div class="hero-sub">ThS. Nguyễn Thị Hương Giang · huonggiang@ump.edu.vn</div>
+  <div class="hero-objectives">
+    <div class="hero-obj">Phân biệt và gọi được danh pháp của các dẫn xuất acid.</div>
+    <div class="hero-obj">Nắm được phương pháp điều chế các dẫn xuất acid.</div>
+    <div class="hero-obj">Nêu được hóa tính của các dẫn xuất acid.</div>
+  </div>
+</header>
+
+<main>
+
+<!-- ══════════ TỔNG QUAN ══════════ -->
+<section class="section" id="tong-quan">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2>Tổng Quan</h2>
+  </div>
+
+  <div class="card">
+    <h3>Các nhóm dẫn xuất của acid carboxylic</h3>
+    <table class="ion-table">
+      <thead><tr><th>Dẫn xuất</th><th>Công thức tổng quát</th><th>Viết tắt</th></tr></thead>
+      <tbody>
+        <tr><td>Acid halide</td><td class="reagent">R–C(=O)–X</td><td>RCOX</td></tr>
+        <tr><td>Anhydride</td><td class="reagent">R–C(=O)–O–C(=O)–R</td><td>(RCO)₂O</td></tr>
+        <tr><td>Ester</td><td class="reagent">R–C(=O)–O–R′</td><td>RCO₂R′</td></tr>
+        <tr><td>Amide</td><td class="reagent">R–C(=O)–NH₂</td><td>RCONH₂</td></tr>
+        <tr><td>Nitrile</td><td class="reagent">R–C≡N</td><td>RCN</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Cơ chế cộng – tách (Nucleophilic Acyl Substitution)</h3>
+    <p><strong>Bước 1:</strong> Nucleophile cộng vào carbon carbonyl tạo trung gian tứ diện (tetrahedral intermediate).</p>
+    <div class="rxn">
+      <span class="struct">Nuc⁻</span><span class="plus">+</span>
+      <span class="struct">R–C(=O)–Y</span>
+      <div class="arrow"><span class="label-top">cộng</span><div class="line"></div></div>
+      <span class="struct">[R–C(–O⁻)(Nuc)–Y]</span>
+    </div>
+    <p><strong>Bước 2:</strong> Nhóm xuất (leaving group) bị tách ra, tái tạo lại nhóm carbonyl.</p>
+    <div class="rxn">
+      <span class="struct">[R–C(–O⁻)(Nuc)–Y]</span>
+      <div class="arrow"><span class="label-top">tách</span><div class="line"></div></div>
+      <span class="struct">R–C(=O)–Nuc</span><span class="plus">+</span><span class="struct">Y⁻</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Khả năng phản ứng của các dẫn xuất acid</h3>
+    <p>Khả năng phản ứng giảm dần khi nhóm xuất trở nên kém base hơn (kém ổn định anion nhóm xuất hơn thì phản ứng nhanh hơn):</p>
+    <div class="priority-chain">
+      <span class="grp">acid chloride</span><span class="gt">&gt;</span>
+      <span class="grp">anhydride</span><span class="gt">&gt;</span>
+      <span class="grp">ester</span><span class="gt">&gt;</span>
+      <span class="grp">amide</span><span class="gt">&gt;</span>
+      <span class="grp">carboxylate</span>
+    </div>
+    <table class="ion-table" style="margin-top:16px">
+      <thead><tr><th>Dẫn xuất</th><th>Cấu trúc</th><th>Nhóm xuất (Leaving group)</th><th>Tính base</th></tr></thead>
+      <tbody>
+        <tr><td>Acid chloride</td><td class="reagent">R–C(=O)–Cl</td><td class="reagent">Cl⁻</td><td>ít base nhất</td></tr>
+        <tr><td>Anhydride</td><td class="reagent">R–C(=O)–O–C(=O)–R</td><td class="reagent">⁻O–C(=O)–R</td><td>↓</td></tr>
+        <tr><td>Ester</td><td class="reagent">R–C(=O)–O–R′</td><td class="reagent">⁻O–R′</td><td>↓</td></tr>
+        <tr><td>Amide</td><td class="reagent">R–C(=O)–NH₂</td><td class="reagent">⁻NH₂</td><td>↓</td></tr>
+        <tr><td>Carboxylate</td><td class="reagent">R–C(=O)–O⁻</td><td>—</td><td>base nhất</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Chuyển đổi qua lại giữa các dẫn xuất acid</h3>
+    <p>Một dẫn xuất có khả năng phản ứng cao hơn luôn có thể chuyển thành dẫn xuất có khả năng phản ứng thấp hơn (không thể đi ngược lại trực tiếp, trừ khi dùng SOCl₂ để tái tạo acid chloride từ carboxylic acid).</p>
+    <div class="formula-box">
+      <div class="formula-row"><span class="sym">acid chloride</span><span class="eq">→</span> anhydride, ester, amide, carboxylate</div>
+      <div class="formula-row"><span class="sym">anhydride</span><span class="eq">→</span> ester, amide, carboxylate</div>
+      <div class="formula-row"><span class="sym">ester</span><span class="eq">→</span> amide, carboxylate</div>
+      <div class="formula-row"><span class="sym">amide</span><span class="eq">→</span> carboxylate</div>
+      <div class="formula-row"><span class="sym">carboxylate</span><span class="eq">──SOCl₂──→</span> acid chloride <span class="excel">chiều duy nhất ngược lại</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ESTER ══════════ -->
+<section class="section" id="ester">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2>I. Ester Của Acid Carboxylic</h2>
+  </div>
+
+  <div class="card">
+    <h3>1. Danh pháp</h3>
+    <p><strong>Quy tắc:</strong> đổi đuôi <em>ic/oic acid</em> → <em>ate/oate</em>. Tên gồm: tên gốc alkyl của alcohol + tên acid (đuôi -oate).</p>
+    <div class="rxn">
+      <span class="struct">R–COOH</span><span class="plus">+</span><span class="struct">R′–OH</span>
+      <div class="arrow"><span class="label-top">H⁺</span><div class="line"></div></div>
+      <span class="struct">R–COOR′</span><span class="plus">+</span><span class="struct">H₂O</span>
+    </div>
+    <table class="ion-table" style="margin-top:14px">
+      <thead><tr><th>Công thức</th><th>Tên IUPAC</th><th>Tên thông thường</th></tr></thead>
+      <tbody>
+        <tr><td class="reagent">CH₃CH₂–O–CO–CH₃</td><td>ethyl ethanoate</td><td>ethyl acetate</td></tr>
+        <tr><td class="reagent">(CH₃)₂CH–O–CO–H</td><td>1-methylethyl methanoate</td><td>isopropyl formate</td></tr>
+        <tr><td class="reagent">C₆H₅–O–CO–C₆H₅</td><td>phenyl benzoate</td><td>phenyl benzoate</td></tr>
+        <tr><td class="reagent">CH₃–O–CO–CH₂–C₆H₅</td><td>methyl 2-phenylethanoate</td><td>methyl phenylacetate</td></tr>
+        <tr><td class="reagent">cyclopentyl–CO–O–CH₃</td><td>methyl cyclopentanecarboxylate</td><td>—</td></tr>
+        <tr><td class="reagent">cyclohexyl–O–CO–H</td><td>cyclohexyl methanoate</td><td>cyclohexyl formate</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Ví dụ thiên nhiên: isoamyl acetate (mùi chuối), methyl salicylate (dầu lộc đề xanh), spermaceti (sáp cá nhà táng), coumarin, warfarin (coumadin – thuốc chống đông).</p>
+  </div>
+
+  <div class="card">
+    <h3>* Lactone (ester nội phân tử)</h3>
+    <p>Hình thành khi nhóm –OH và –COOH trên cùng một phân tử phản ứng nội phân tử, tạo vòng ester. Đặt tên theo vị trí Hy Lạp (α, β, γ, δ…) của carbon mang –OH.</p>
+    <div class="rxn">
+      <span class="struct">4-hydroxybutanoic acid (γ)</span>
+      <div class="arrow"><span class="label-top">H⁺</span><div class="line"></div></div>
+      <span class="struct">γ-butyrolactone</span><span class="plus">+</span><span class="struct">H₂O</span>
+    </div>
+    <p class="note">Ví dụ khác: δ-valerolactone (5-hydroxypentanoic acid lactone), α-methyl-γ-valerolactone.</p>
+  </div>
+
+  <div class="card">
+    <h3>2. Điều chế</h3>
+    <div class="method-block">
+      <div class="method-pill">
+        <div class="label">Từ acid + alcohol</div>
+        <div class="name">RCOOH + R′OH ⇌ RCOOR′ + H₂O</div>
+        <div class="desc">Xúc tác H⁺, phản ứng thuận nghịch (ester hóa Fischer).</div>
+      </div>
+      <div class="method-pill">
+        <div class="label">Từ acid + diazomethane</div>
+        <div class="name">RCOOH + CH₂N₂ → RCOOCH₃ + N₂↑</div>
+        <div class="desc">Tạo methyl ester, phản ứng một chiều, giải phóng khí N₂.</div>
+      </div>
+      <div class="method-pill">
+        <div class="label">Từ acid chloride</div>
+        <div class="name">RCOCl + R′OH → RCOOR′ + HCl</div>
+        <div class="desc">Phản ứng nhanh, một chiều, không cần xúc tác acid.</div>
+      </div>
+      <div class="method-pill">
+        <div class="label">Từ anhydride</div>
+        <div class="name">(RCO)₂O + R′OH → RCOOR′ + RCOOH</div>
+        <div class="desc">Xúc tác H⁺.</div>
+      </div>
+      <div class="method-pill">
+        <div class="label">Chuyển ester hóa (transesterification)</div>
+        <div class="name">RCOOR″ + R′OH ⇌ RCOOR′ + R″OH</div>
+        <div class="desc">Xúc tác H⁺ hoặc ⁻OR′, thuận nghịch.</div>
+      </div>
+      <div class="method-pill">
+        <div class="label">Tạo lactone nội phân tử</div>
+        <div class="name">HO–(CH₂)ₙ–COOH → lactone + H₂O</div>
+        <div class="desc">5- và 6-cạnh (γ-, δ-lactone) hình thành thuận lợi nhất; vòng lớn cần pha loãng trong benzene.</div>
+      </div>
+    </div>
+    <p class="note">Ví dụ sinh học: L-ascorbic acid (vitamin C) là một γ-lactone; erythromycin chứa vòng macrolactone lớn.</p>
+  </div>
+
+  <div class="card">
+    <h3>3. Hóa tính</h3>
+    <h4 class="sub">a. Phản ứng thế acyl (thủy phân, chuyển ester hóa, amid hóa)</h4>
+    <div class="rxn">
+      <span class="struct">R–COOR′</span>
+      <div class="arrow"><span class="label-top">H₂O, H⁺ hoặc ⁻OH</span><div class="line"></div></div>
+      <span class="struct">R–COOH</span><span class="plus">+</span><span class="struct">R′OH</span>
+    </div>
+    <div class="rxn">
+      <span class="struct">R–COOR′</span>
+      <div class="arrow"><span class="label-top">R″OH, H⁺</span><div class="line"></div></div>
+      <span class="struct">R–COOR″</span><span class="plus">+</span><span class="struct">R′OH</span>
+    </div>
+    <div class="rxn">
+      <span class="struct">R–COOR′</span>
+      <div class="arrow"><span class="label-top">R″NH₂</span><div class="line"></div></div>
+      <span class="struct">R–CONHR″</span><span class="plus">+</span><span class="struct">R′OH</span>
+    </div>
+
+    <h4 class="sub">b. Phản ứng khử / cộng nucleophile mạnh</h4>
+    <div class="rxn">
+      <span class="struct">R–COOR′</span>
+      <div class="arrow"><span class="label-top">(1) LiAlH₄ (2) H₂O</span><div class="line"></div></div>
+      <span class="struct">R–CH₂OH (alcol bậc 1)</span><span class="plus">+</span><span class="struct">R′OH</span>
+    </div>
+    <div class="rxn">
+      <span class="struct">R–COOR′</span>
+      <div class="arrow"><span class="label-top">(1) 2 R″MgX (2) H₂O</span><div class="line"></div></div>
+      <span class="struct">R–C(OH)(R″)₂ (alcol bậc 3)</span><span class="plus">+</span><span class="struct">R′OH</span>
+    </div>
+    <div class="rxn">
+      <span class="struct">R–COOR′</span>
+      <div class="arrow"><span class="label-top">(1) DIBAL-H, −78°C (2) H₂O</span><div class="line"></div></div>
+      <span class="struct">R–CHO (aldehyde)</span><span class="plus">+</span><span class="struct">R′OH</span>
+    </div>
+
+    <h4 class="sub">c. Phản ứng ngưng tụ Claisen</h4>
+    <p>Hai phân tử ester có H-α phản ứng dưới xúc tác base mạnh (NaOR′) tạo <strong>β-keto ester</strong>: enolate của ester này tấn công nucleophile vào carbon carbonyl của ester kia, tách R′O⁻, sau đó proton hóa (H₃O⁺).</p>
+    <div class="rxn">
+      <span class="struct">2 CH₃COOCH₂CH₃</span>
+      <div class="arrow"><span class="label-top">(1) NaOEt (2) H₃O⁺</span><div class="line"></div></div>
+      <span class="struct">CH₃COCH₂COOCH₂CH₃</span><span class="plus">+</span><span class="struct">EtOH</span>
+    </div>
+    <p class="note">ethyl acetate → ethyl acetoacetate (75%), một β-keto ester kinh điển. Cơ chế: (1) base tách H-α tạo enolate; (2) enolate cộng nucleophin vào C=O của ester thứ hai tạo trung gian tứ diện; (3) tách R′O⁻ tái tạo carbonyl, thu β-keto ester (pKₐ ≈ 11, acid hơn hẳn ester ban đầu pKₐ 24–25, nên phản ứng dịch chuyển hoàn toàn nhờ acid–base cuối).</p>
+
+    <p class="example-tag">Ngưng tụ Claisen chéo (Crossed Claisen)</p>
+    <p>Hiệu quả khi một ester <strong>không có H-α</strong> (VD methyl benzoate, methyl formate, dimethyl carbonate, dimethyl oxalate) đóng vai trò electrophile, ester còn lại tạo enolate.</p>
+    <div class="rxn">
+      <span class="struct">C₆H₅COOEt (không H-α)</span><span class="plus">+</span><span class="struct">CH₃COOEt (có H-α)</span>
+      <div class="arrow"><span class="label-top">(1) NaOEt (2) H₃O⁺</span><div class="line"></div></div>
+      <span class="struct">C₆H₅CO–CH₂–COOEt</span>
+    </div>
+    <p class="note">Ketone có H-α (pKₐ ≈ 20) acid hơn ester (pKₐ ≈ 24) nên enolate ketone dễ hình thành hơn và tấn công vào ester → tạo β-diketone hoặc β-keto ester tùy tác chất.</p>
+
+    <p class="example-tag">Ngưng tụ Dieckmann (Claisen nội phân tử)</p>
+    <p>Diester mạch dài (1,6- hoặc 1,7-diester) đóng vòng nội phân tử dưới base tạo <strong>cyclic β-keto ester</strong> (vòng 5 hoặc 6 cạnh ưu tiên).</p>
+    <div class="rxn">
+      <span class="struct">diethyl adipate (1,6-diester)</span>
+      <div class="arrow"><span class="label-top">⁻OEt</span><div class="line"></div></div>
+      <span class="struct">cyclic β-keto ester (80%)</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ AMIDE ══════════ -->
+<section class="section" id="amide">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2>II. Amide</h2>
+  </div>
+
+  <div class="card">
+    <h3>1. Danh pháp</h3>
+    <p><strong>Quy tắc:</strong> đổi đuôi <em>ic/oic acid</em> → <em>amide</em>. Phân loại theo bậc thế trên N:</p>
+    <table class="ion-table">
+      <thead><tr><th>Loại</th><th>Cấu trúc</th><th>Ghi chú</th></tr></thead>
+      <tbody>
+        <tr><td>Primary amide</td><td class="reagent">R–CO–NH₂</td><td>chưa thế trên N</td></tr>
+        <tr><td>Secondary amide</td><td class="reagent">R–CO–NH–R′</td><td>N-substituted</td></tr>
+        <tr><td>Tertiary amide</td><td class="reagent">R–CO–NR′R″</td><td>N,N-disubstituted</td></tr>
+      </tbody>
+    </table>
+    <table class="ion-table" style="margin-top:14px">
+      <thead><tr><th>Công thức</th><th>Tên IUPAC</th><th>Tên thông thường</th></tr></thead>
+      <tbody>
+        <tr><td class="reagent">CH₃CONHCH₂CH₃</td><td>N-ethylethanamide</td><td>N-ethylacetamide</td></tr>
+        <tr><td class="reagent">HCON(CH₃)₂</td><td>N,N-dimethylmethanamide</td><td>N,N-dimethylformamide (DMF)</td></tr>
+        <tr><td class="reagent">cyclopentyl–CONH₂</td><td>cyclopentanecarboxamide</td><td>—</td></tr>
+        <tr><td class="reagent">CH₃CONH–C₆H₅</td><td>N-phenylethanamide</td><td>acetanilide</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Ví dụ dược phẩm chứa amide: penicillin V, cephalexin (Keflex®), imipenem (Primaxin®) — kháng sinh β-lactam; lidocaine — thuốc gây tê.</p>
+  </div>
+
+  <div class="card">
+    <h3>* Lactam (amide vòng nội phân tử)</h3>
+    <p>Tương tự lactone nhưng từ amino acid; đặt tên theo vị trí Hy Lạp của carbon mang –NH₂.</p>
+    <div class="rxn">
+      <span class="struct">4-aminobutanoic acid (γ)</span>
+      <div class="arrow"><span class="label-top">nhiệt</span><div class="line"></div></div>
+      <span class="struct">γ-butyrolactam</span><span class="plus">+</span><span class="struct">H₂O</span>
+    </div>
+    <p class="note">Các ví dụ khác: β-propiolactam (vòng 4 cạnh — khung β-lactam của penicillin), ε-caprolactam (vòng 7 cạnh), α-methyl-γ-valerolactam.</p>
+  </div>
+
+  <div class="card">
+    <h3>2. Điều chế</h3>
+    <div class="method-block">
+      <div class="method-pill">
+        <div class="label">Từ acid + amine</div>
+        <div class="name">RCOOH + R′NH₂ ──300°C──→ RCONHR′ + H₂O</div>
+        <div class="desc">Cần nhiệt độ cao, ít dùng trong thực tế.</div>
+      </div>
+      <div class="method-pill">
+        <div class="label">Từ acid chloride</div>
+        <div class="name">RCOCl + 2 R′₂NH → RCONR′₂ + R′₂NH₂⁺Cl⁻</div>
+        <div class="desc">Amine dư đóng vai trò base trung hòa HCl sinh ra.</div>
+      </div>
+      <div class="method-pill">
+        <div class="label">Từ anhydride</div>
+        <div class="name">(RCO)₂O + R′₂NH → RCONR′₂ + RCOOH</div>
+      </div>
+      <div class="method-pill">
+        <div class="label">Từ ester</div>
+        <div class="name">RCOOR″ + R′NH₂ → RCONHR′ + R″OH</div>
+      </div>
+      <div class="method-pill">
+        <div class="label">Từ nitrile (thủy phân)</div>
+        <div class="name">RCN + H₂O ──H⁺/⁻OH──→ RCONH₂ (amide bậc 1)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>3. Hóa tính</h3>
+    <h4 class="sub">a. Thủy phân và khử hóa</h4>
+    <div class="rxn">
+      <span class="struct">R–CONHR′</span>
+      <div class="arrow"><span class="label-top">H₂O, H⁺ hoặc ⁻OH</span><div class="line"></div></div>
+      <span class="struct">R–COOH</span><span class="plus">+</span><span class="struct">R′NH₂</span>
+    </div>
+    <div class="rxn">
+      <span class="struct">R–CONHR′</span>
+      <div class="arrow"><span class="label-top">(1) LiAlH₄ (2) H₂O</span><div class="line"></div></div>
+      <span class="struct">R–CH₂NHR′ (amine)</span>
+    </div>
+
+    <h4 class="sub">b. Khử nước tạo nitrile</h4>
+    <div class="rxn">
+      <span class="struct">R–CONH₂ (amide bậc 1)</span>
+      <div class="arrow"><span class="label-top">POCl₃ (hoặc P₂O₅)</span><div class="line"></div></div>
+      <span class="struct">R–C≡N</span>
+    </div>
+
+    <h4 class="sub">c. Phản ứng chuyển vị Hofmann → Amine</h4>
+    <p>Amide bậc 1 phản ứng với Br₂/NaOH (NaOBr) mất một nguyên tử carbon, chuyển thành amine bậc 1 có ít hơn 1 carbon.</p>
+    <div class="rxn">
+      <span class="struct">R–CONH₂</span>
+      <div class="arrow"><span class="label-top">NaOBr (Br₂ + NaOH)</span><div class="line"></div></div>
+      <span class="struct">R–NH₂</span>
+    </div>
+    <p><strong>Cơ chế:</strong> N-bromo hóa amide → tách H bởi base → nitrene acyl → chuyển vị nhóm R từ carbon sang nitrogen giải phóng Br⁻, tạo <em>isocyanate</em> (R–N=C=O) → cộng nước tạo acid carbamic không bền → mất CO₂ cho amine.</p>
+    <div class="formula-box">
+      <div class="formula-row">RCONH₂ <span class="eq">──NaOH──→</span> RCONHBr <span class="eq">──NaOH──→</span> R–N=C=O (isocyanate)</div>
+      <div class="formula-row">R–N=C=O <span class="eq">──H₂O──→</span> R–NH–COOH (không bền) <span class="eq">──−CO₂──→</span> R–NH₂</div>
+    </div>
+    <p class="note">Ví dụ: 2-phenylacetamide → phenylmethanamine (benzylamine) qua chuyển vị Hofmann.</p>
+
+    <h4 class="sub">d. Phản ứng mở vòng β-lactam</h4>
+    <p>Vòng 4 cạnh chịu sức căng lớn, dễ bị nucleophile tấn công mở vòng — đây là cơ sở cơ chế tác động của kháng sinh nhóm penicillin/cephalosporin lên enzyme transpeptidase của vi khuẩn.</p>
+  </div>
+</section>
+
+<!-- ══════════ NITRILE ══════════ -->
+<section class="section" id="nitrile">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2>III. Nitrile</h2>
+  </div>
+
+  <div class="card">
+    <h3>1. Danh pháp</h3>
+    <ul style="padding-left:20px; line-height:2">
+      <li><strong>Tên IUPAC:</strong> tên hydrocarbon + <em>-nitrile</em></li>
+      <li><strong>Tên thông thường:</strong> đổi <em>ic acid</em> → <em>onitrile</em>, hoặc gốc hydrocarbon + <em>cyanid</em></li>
+    </ul>
+    <table class="ion-table" style="margin-top:14px">
+      <thead><tr><th>Công thức</th><th>Tên IUPAC</th><th>Tên thông thường</th></tr></thead>
+      <tbody>
+        <tr><td class="reagent">CH₃–C≡N</td><td>ethanenitrile</td><td>acetonitrile / methylcyanid</td></tr>
+        <tr><td class="reagent">CH₃CHBrCH₂CN</td><td>3-bromobutanenitrile</td><td>β-bromobutyronitrile</td></tr>
+        <tr><td class="reagent">cyclopropyl–CN</td><td>cyclopropanecarbonitrile</td><td>cyclopropylcyanid</td></tr>
+        <tr><td class="reagent">HOOC–CH₂–CH(CN)–CH₂CH₃</td><td>3-cyanopentanoic acid</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>2. Điều chế</h3>
+    <div class="method-block">
+      <div class="method-pill">
+        <div class="label">Từ amide bậc 1</div>
+        <div class="name">R–CONH₂ ──POCl₃──→ R–C≡N</div>
+        <div class="desc">Khử nước (dehydrate) của amide.</div>
+      </div>
+      <div class="method-pill">
+        <div class="label">Từ alkyl halide bậc 1</div>
+        <div class="name">R–X ──NaCN──→ R–C≡N + NaX</div>
+        <div class="desc">Thế SN2 với ion cyanide.</div>
+      </div>
+      <div class="method-pill">
+        <div class="label">Từ muối diazonium</div>
+        <div class="name">Ar–N₂⁺ ──CuCN──→ Ar–C≡N + N₂↑</div>
+        <div class="desc">Phản ứng Sandmeyer.</div>
+      </div>
+      <div class="method-pill">
+        <div class="label">Từ ketone/aldehyde (cyanohydrin)</div>
+        <div class="name">R–CO–R′ ──HCN/KCN──→ R–C(OH)(CN)–R′</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>3. Hóa tính</h3>
+    <div class="rxn">
+      <span class="struct">R–C≡N</span>
+      <div class="arrow"><span class="label-top">H₂O, H⁺ hoặc ⁻OH</span><div class="line"></div></div>
+      <span class="struct">R–CONH₂</span>
+      <div class="arrow"><span class="label-top">H₂O, H⁺</span><div class="line"></div></div>
+      <span class="struct">R–COOH</span>
+    </div>
+    <div class="rxn">
+      <span class="struct">R–C≡N</span>
+      <div class="arrow"><span class="label-top">(1) LiAlH₄ (2) H₂O</span><div class="line"></div></div>
+      <span class="struct">R–CH₂NH₂ (amine)</span>
+    </div>
+    <div class="rxn">
+      <span class="struct">R–C≡N</span>
+      <div class="arrow"><span class="label-top">(1) R′MgX (2) H₃O⁺</span><div class="line"></div></div>
+      <span class="struct">R–CO–R′ (ketone)</span>
+    </div>
+    <div class="rxn">
+      <span class="struct">R–C≡N</span>
+      <div class="arrow"><span class="label-top">(1) DIBAL-H, −78°C (2) H₃O⁺</span><div class="line"></div></div>
+      <span class="struct">R–CHO (aldehyde)</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>* Isocyanide (carbylamine) — đồng phân của nitrile</h3>
+    <p>Điều chế:</p>
+    <div class="rxn">
+      <span class="struct">N-methylformamide</span>
+      <div class="arrow"><span class="label-top">POCl₃</span><div class="line"></div></div>
+      <span class="struct">isocyanomethane (H₃C–N⁺≡C⁻)</span>
+    </div>
+    <div class="rxn">
+      <span class="struct">ethanamine</span>
+      <div class="arrow"><span class="label-top">CHCl₃ + KOH</span><div class="line"></div></div>
+      <span class="struct">isocyanoethane</span>
+    </div>
+    <p>Hóa tính:</p>
+    <div class="rxn">
+      <span class="struct">isocyanobenzene</span>
+      <div class="arrow"><span class="label-top">H₃O⁺</span><div class="line"></div></div>
+      <span class="struct">N-phenylformamide</span>
+    </div>
+    <div class="rxn">
+      <span class="struct">isocyanobenzene</span>
+      <div class="arrow"><span class="label-top">LiAlH₄</span><div class="line"></div></div>
+      <span class="struct">N-methylaniline</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ACID HALIDE ══════════ -->
+<section class="section" id="acid-halide">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2>IV. Acid Halide (Acyl Halide)</h2>
+  </div>
+
+  <div class="card">
+    <h3>1. Danh pháp</h3>
+    <p><strong>Quy tắc:</strong> đổi đuôi <em>ic/oic acid</em> → <em>yl/oyl halide</em>.</p>
+    <table class="ion-table">
+      <thead><tr><th>Công thức</th><th>Tên IUPAC</th><th>Tên thông thường</th></tr></thead>
+      <tbody>
+        <tr><td class="reagent">CH₃COF</td><td>ethanoyl fluoride</td><td>acetyl fluoride</td></tr>
+        <tr><td class="reagent">CH₃CH₂COCl</td><td>propanoyl chloride</td><td>propionyl chloride</td></tr>
+        <tr><td class="reagent">CH₃CHBrCH₂COBr</td><td>3-bromobutanoyl bromide</td><td>β-bromobutyryl bromide</td></tr>
+        <tr><td class="reagent">cyclopentyl–COCl</td><td>cyclopentanecarbonyl chloride</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p>Nhóm C=O phân cực mạnh, carbon carbonyl mang δ⁺ rõ rệt, halogen là nhóm xuất tốt → phản ứng thế acyl xảy ra rất dễ dàng, gần như một chiều.</p>
+  </div>
+
+  <div class="card">
+    <h3>2. Điều chế</h3>
+    <div class="rxn">
+      <span class="struct">R–COOH</span>
+      <div class="arrow"><span class="label-top">SOCl₂ hoặc (COCl)₂</span><div class="line"></div></div>
+      <span class="struct">R–COCl</span><span class="plus">+</span><span class="struct">SO₂↑ + HCl↑</span>
+    </div>
+    <div class="rxn">
+      <span class="struct">C₆H₆</span><span class="plus">+</span><span class="struct">COCl₂ (phosgene)</span>
+      <div class="arrow"><span class="label-top">AlCl₃</span><div class="line"></div></div>
+      <span class="struct">C₆H₅COCl (benzoyl chloride)</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>3. Hóa tính</h3>
+    <h4 class="sub">a. Phản ứng thế acyl với nucleophile</h4>
+    <div class="rxn"><span class="struct">R–COCl</span><span class="plus">+</span><span class="struct">H₂O</span><div class="arrow"><div class="line"></div></div><span class="struct">R–COOH</span><span class="plus">+</span><span class="struct">HCl</span></div>
+    <div class="rxn"><span class="struct">R–COCl</span><span class="plus">+</span><span class="struct">R′OH</span><div class="arrow"><div class="line"></div></div><span class="struct">R–COOR′ (ester)</span><span class="plus">+</span><span class="struct">HCl</span></div>
+    <div class="rxn"><span class="struct">R–COCl</span><span class="plus">+</span><span class="struct">R′NH₂</span><div class="arrow"><div class="line"></div></div><span class="struct">R–CONHR′ (amide)</span><span class="plus">+</span><span class="struct">HCl</span></div>
+    <div class="rxn"><span class="struct">R–COCl</span><span class="plus">+</span><span class="struct">R′COOH</span><div class="arrow"><div class="line"></div></div><span class="struct">(RCO)(R′CO)O (anhydride)</span><span class="plus">+</span><span class="struct">HCl</span></div>
+
+    <h4 class="sub">b. Phản ứng với hợp chất cơ kim / khử hóa</h4>
+    <div class="rxn"><span class="struct">R–COCl</span><div class="arrow"><span class="label-top">(1) 2 R′MgX (2) H₂O</span><div class="line"></div></div><span class="struct">R–C(OH)R′₂ (alcol bậc 3)</span></div>
+    <div class="rxn"><span class="struct">R–COCl</span><div class="arrow"><span class="label-top">R′₂CuLi</span><div class="line"></div></div><span class="struct">R–CO–R′ (ketone)</span></div>
+    <div class="rxn"><span class="struct">R–COCl</span><div class="arrow"><span class="label-top">(1) NaBH₄ hoặc LiAlH₄ (2) H₂O</span><div class="line"></div></div><span class="struct">R–CH₂OH (alcol bậc 1)</span></div>
+    <div class="rxn"><span class="struct">R–COCl</span><div class="arrow"><span class="label-top">LiAlH(O-t-Bu)₃</span><div class="line"></div></div><span class="struct">R–CHO (aldehyde)</span></div>
+    <p class="note">Thuốc thử cồng kềnh (LiAlH(O-t-Bu)₃, R′₂CuLi) cho phép dừng lại ở mức khử/thế một lần thay vì phản ứng thêm lần hai.</p>
+
+    <h4 class="sub">c. Acyl hóa Friedel–Crafts</h4>
+    <div class="rxn">
+      <span class="struct">Ar–H (Z = H, halogen, nhóm hoạt hóa)</span><span class="plus">+</span><span class="struct">R–COCl</span>
+      <div class="arrow"><span class="label-top">(1) AlCl₃ (2) H₂O</span><div class="line"></div></div>
+      <span class="struct">Ar–CO–R (acylbenzene)</span>
+    </div>
+    <p class="note">Ví dụ: propionyl chloride + anisole (AlCl₃) → p-methoxypropiophenone.</p>
+  </div>
+</section>
+
+<!-- ══════════ ANHYDRIDE ══════════ -->
+<section class="section" id="anhydride">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2>V. Anhydride</h2>
+  </div>
+
+  <div class="card">
+    <h3>1. Danh pháp</h3>
+    <table class="ion-table">
+      <thead><tr><th>Công thức</th><th>Tên</th></tr></thead>
+      <tbody>
+        <tr><td class="reagent">CH₃CO–O–COCH₃</td><td>acetic anhydride (Ac₂O)</td></tr>
+        <tr><td class="reagent">CF₃CO–O–COCF₃</td><td>trifluoroacetic anhydride (TFAA)</td></tr>
+        <tr><td class="reagent">vòng benzen-1,2-dicarboxylic</td><td>phthalic anhydride</td></tr>
+        <tr><td class="reagent">but-2-enedioic anhydride</td><td>maleic anhydride</td></tr>
+        <tr><td class="reagent">CH₃CO–O–CHO</td><td>acetic formic anhydride (hỗn tạp)</td></tr>
+        <tr><td class="reagent">CH₃CH₂CO–O–COCF₃</td><td>trifluoroacetic propionic anhydride (hỗn tạp)</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Anhydride đối xứng: cùng gốc R hai bên. Anhydride hỗn tạp (mixed anhydride): hai gốc acid khác nhau, gọi tên theo thứ tự alphabet.</p>
+  </div>
+
+  <div class="card">
+    <h3>2. Điều chế</h3>
+    <h4 class="sub">a. Qua trung gian ketene (điều chế acetic anhydride)</h4>
+    <div class="rxn">
+      <span class="struct">CH₃COOH</span>
+      <div class="arrow"><span class="label-top">750°C, (EtO)₃P=O</span><div class="line"></div></div>
+      <span class="struct">CH₂=C=O (ketene)</span><span class="plus">+</span><span class="struct">H₂O</span>
+    </div>
+    <div class="rxn">
+      <span class="struct">CH₃COOH</span><span class="plus">+</span><span class="struct">CH₂=C=O</span>
+      <div class="arrow"><div class="line"></div></div>
+      <span class="struct">acetic anhydride</span>
+    </div>
+
+    <h4 class="sub">b. Từ acid chloride + carboxylate</h4>
+    <div class="rxn">
+      <span class="struct">R–COCl</span><span class="plus">+</span><span class="struct">⁻O–CO–R′</span>
+      <div class="arrow"><div class="line"></div></div>
+      <span class="struct">R–CO–O–CO–R′ (anhydride)</span><span class="plus">+</span><span class="struct">Cl⁻</span>
+    </div>
+    <p class="note">Ví dụ: acetyl chloride + benzoic acid (xúc tác pyridine) → acetic benzoic anhydride + pyridine·HCl.</p>
+
+    <h4 class="sub">c. Từ diacid mạch dài / dicarboxylic acid (khử nước nhiệt)</h4>
+    <div class="rxn">
+      <span class="struct">phthalic acid</span>
+      <div class="arrow"><span class="label-top">nhiệt (hơi nước)</span><div class="line"></div></div>
+      <span class="struct">phthalic anhydride</span><span class="plus">+</span><span class="struct">H₂O</span>
+    </div>
+    <div class="rxn">
+      <span class="struct">succinic acid</span><span class="plus">+</span><span class="struct">CH₃COCl</span>
+      <div class="arrow"><div class="line"></div></div>
+      <span class="struct">succinic anhydride</span><span class="plus">+</span><span class="struct">CH₃COOH + HCl</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>3. Hóa tính</h3>
+    <h4 class="sub">a. Phản ứng thế acyl</h4>
+    <div class="rxn"><span class="struct">(RCO)₂O</span><span class="plus">+</span><span class="struct">H₂O</span><div class="arrow"><div class="line"></div></div><span class="struct">R–COOH</span><span class="plus">+</span><span class="struct">R–COOH</span></div>
+    <div class="rxn"><span class="struct">(RCO)₂O</span><span class="plus">+</span><span class="struct">R′OH</span><div class="arrow"><span class="label-top">H⁺</span><div class="line"></div></div><span class="struct">R–COOR′ (ester)</span><span class="plus">+</span><span class="struct">R–COOH</span></div>
+    <div class="rxn"><span class="struct">(RCO)₂O</span><span class="plus">+</span><span class="struct">R′NH₂</span><div class="arrow"><div class="line"></div></div><span class="struct">R–CONHR′ (amide)</span><span class="plus">+</span><span class="struct">R–COOH</span></div>
+
+    <h4 class="sub">b. Acyl hóa Friedel–Crafts</h4>
+    <div class="rxn">
+      <span class="struct">Ar–H</span><span class="plus">+</span><span class="struct">(RCO)₂O</span>
+      <div class="arrow"><span class="label-top">AlCl₃</span><div class="line"></div></div>
+      <span class="struct">Ar–CO–R (acylbenzene)</span>
+    </div>
+    <p class="note">Ví dụ: benzene + succinic anhydride (AlCl₃, rồi H₂O) → 4-oxo-4-phenylbutanoic acid.</p>
+
+    <h4 class="sub">c. Anhydride hỗn tạp acetic-formic (nhóm carbonyl formyl phản ứng hoạt hơn)</h4>
+    <div class="rxn">
+      <span class="struct">CH₃CO–O–CHO</span><span class="plus">+</span><span class="struct">R–OH</span>
+      <div class="arrow"><div class="line"></div></div>
+      <span class="struct">H–COOR (formate ester)</span><span class="plus">+</span><span class="struct">CH₃COOH</span>
+    </div>
+    <p class="note">Carbonyl formyl hoạt động hơn carbonyl acetyl nên nucleophile ưu tiên tấn công vào nhóm –CHO, thu ester formate hoặc formamide chọn lọc.</p>
+  </div>
+</section>
+
+<!-- ══════════ ESTER / AMIDE CỦA CARBONIC ACID ══════════ -->
+<section class="section" id="carbonic">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2>VI. Ester Và Amide Của Carbonic Acid</h2>
+  </div>
+
+  <div class="card">
+    <h3>Carbonic acid (H₂CO₃)</h3>
+    <div class="rxn">
+      <span class="struct">O=C=O</span><span class="plus">+</span><span class="struct">H₂O</span>
+      <div class="arrow"><div class="line"></div></div>
+      <span class="struct">HO–CO–OH (không bền)</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>1. Carbonate ester</h3>
+    <p>Cấu trúc chung: <span class="reagent">R–O–CO–O–R</span> (a carbonate ester). Ví dụ: diethyl carbonate, cyclohexyl ethyl carbonate.</p>
+  </div>
+
+  <div class="card">
+    <h3>2. Urea</h3>
+    <p>Diamide của carbonic acid: <span class="reagent">R–NH–CO–NH–R</span> (substituted urea); H₂N–CO–NH₂ là urea đơn giản nhất.</p>
+    <div class="rxn">
+      <span class="struct">Cl–CO–Cl (phosgene)</span><span class="plus">+</span><span class="struct">2 (CH₃)₂NH</span>
+      <div class="arrow"><div class="line"></div></div>
+      <span class="struct">(CH₃)₂N–CO–N(CH₃)₂ (tetramethylurea)</span><span class="plus">+</span><span class="struct">2 HCl</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>3. Carbamate (urethane)</h3>
+    <p>Cấu trúc: <span class="reagent">R–NH–CO–O–R</span> — nửa amide, nửa ester của carbonic acid. Ví dụ ứng dụng: 1-naphthyl-N-methylcarbamate (Sevin® — thuốc trừ sâu).</p>
+    <div class="rxn">
+      <span class="struct">Cl–CO–Cl (phosgene)</span><span class="plus">+</span><span class="struct">2 CH₃CH₂OH</span>
+      <div class="arrow"><div class="line"></div></div>
+      <span class="struct">diethyl carbonate</span><span class="plus">+</span><span class="struct">2 HCl</span>
+    </div>
+    <div class="rxn">
+      <span class="struct">Cl–CO–OCH₂CH₃</span><span class="plus">+</span><span class="struct">cyclohexylamine</span>
+      <div class="arrow"><div class="line"></div></div>
+      <span class="struct">ethyl N-cyclohexyl carbamate</span>
+    </div>
+    <h4 class="sub">Điều chế carbamate từ isocyanate</h4>
+    <div class="rxn">
+      <span class="struct">R–N=C=O (isocyanate)</span><span class="plus">+</span><span class="struct">H₂O</span>
+      <div class="arrow"><div class="line"></div></div>
+      <span class="struct">[R–NH–COOH]</span>
+      <div class="arrow"><div class="line"></div></div>
+      <span class="struct">R–NH₂</span><span class="plus">+</span><span class="struct">CO₂</span>
+    </div>
+    <div class="rxn">
+      <span class="struct">R–N=C=O</span><span class="plus">+</span><span class="struct">HO–R′</span>
+      <div class="arrow"><div class="line"></div></div>
+      <span class="struct">R–NH–CO–O–R′ (carbamate ester)</span>
+    </div>
+    <p class="note">Ví dụ: methyl isocyanate + 1-naphthol → Sevin® insecticide.</p>
+  </div>
+</section>
+
+<!-- ══════════ DANH PHÁP NHIỀU NHÓM CHỨC ══════════ -->
+<section class="section" id="danh-phap-da-chuc">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <h2>Danh Pháp Hợp Chất Có Nhiều Nhóm Chức</h2>
+  </div>
+
+  <div class="card">
+    <h3>Thứ tự ưu tiên nhóm chức (từ cao đến thấp)</h3>
+    <div class="priority-chain">
+      <span class="grp">acid</span><span class="gt">&gt;</span>
+      <span class="grp">ester</span><span class="gt">&gt;</span>
+      <span class="grp">amide</span><span class="gt">&gt;</span>
+      <span class="grp">nitrile</span><span class="gt">&gt;</span>
+      <span class="grp">aldehyde</span><span class="gt">&gt;</span>
+      <span class="grp">ketone</span><span class="gt">&gt;</span>
+      <span class="grp">alcohol</span><span class="gt">&gt;</span>
+      <span class="grp">amine</span><span class="gt">&gt;</span>
+      <span class="grp">alkene, alkyne</span>
+    </div>
+    <p style="margin-top:14px">Nhóm chức có độ ưu tiên cao nhất được chọn làm <strong>nhóm chính</strong> (tên đuôi / suffix); các nhóm còn lại được gọi tên như <strong>nhóm thế</strong> (tiền tố / prefix).</p>
+
+    <table class="ion-table" style="margin-top:16px">
+      <thead><tr><th>Nhóm chức</th><th>Tên khi là nhóm chính</th><th>Tên khi là nhóm thế</th></tr></thead>
+      <tbody>
+        <tr><td>Carboxylic acid</td><td class="reagent">-oic acid</td><td>carboxy</td></tr>
+        <tr><td>Ester</td><td class="reagent">-oate</td><td>alkoxycarbonyl</td></tr>
+        <tr><td>Amide</td><td class="reagent">-amide</td><td>amido</td></tr>
+        <tr><td>Nitrile</td><td class="reagent">-nitrile</td><td>cyano</td></tr>
+        <tr><td>Aldehyde</td><td class="reagent">-al</td><td>formyl</td></tr>
+        <tr><td>Ketone</td><td class="reagent">-one</td><td>oxo</td></tr>
+        <tr><td>Alcohol</td><td class="reagent">-ol</td><td>hydroxy</td></tr>
+        <tr><td>Amine</td><td class="reagent">-amine</td><td>amino</td></tr>
+        <tr><td>Alkene</td><td class="reagent">-ene</td><td>alkenyl</td></tr>
+        <tr><td>Alkyne</td><td class="reagent">-yne</td><td>alkynyl</td></tr>
+        <tr><td>Alkane</td><td class="reagent">-ane</td><td>alkyl</td></tr>
+        <tr><td>Ether</td><td>—</td><td>alkoxy</td></tr>
+        <tr><td>Halide</td><td>—</td><td>halo</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Ví dụ áp dụng</h3>
+    <table class="ion-table">
+      <thead><tr><th>Công thức</th><th>Nhóm chính</th><th>Tên gọi</th></tr></thead>
+      <tbody>
+        <tr><td class="reagent">o-CN-C₆H₄-COOEt</td><td>ester (ưu tiên hơn nitrile)</td><td>ethyl o-cyanobenzoate</td></tr>
+        <tr><td class="reagent">cyclohexane có –CONH₂ và –CHO</td><td>amide (ưu tiên hơn aldehyde)</td><td>2-formylcyclohexanecarboxamide</td></tr>
+        <tr><td class="reagent">CH₃CH₂CH(OH)CN</td><td>nitrile (ưu tiên hơn alcohol)</td><td>2-hydroxybutanenitrile</td></tr>
+        <tr><td class="reagent">HOOC-C₆H₄-COONa</td><td>acid (ưu tiên hơn carboxylate muối)</td><td>sodium 2-carboxybenzoate</td></tr>
+        <tr><td class="reagent">MeO₂C-C₆H₄-COOH (meta)</td><td>acid</td><td>3-(methoxycarbonyl)benzoic acid</td></tr>
+        <tr><td class="reagent">EtO-CO-CH₂CH₂-COOH</td><td>acid</td><td>4-ethoxy-4-oxobutanoic acid</td></tr>
+        <tr><td class="reagent">MeNH-CO-C₆H₄-COOH (meta)</td><td>acid</td><td>3-(methylcarbamoyl)benzoic acid</td></tr>
+        <tr><td class="reagent">EtNH-CO-CH₂CH₂-COOH</td><td>acid</td><td>4-(ethylamino)-4-oxobutanoic acid</td></tr>
+        <tr><td class="reagent">Cl-CO-C₆H₄-COOH (meta)</td><td>acid</td><td>3-(chlorocarbonyl)benzoic acid</td></tr>
+        <tr><td class="reagent">Cl-CO-CH₂CH₂-COOH</td><td>acid</td><td>4-chloro-4-oxobutanoic acid</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Danh pháp gốc vòng mang nhóm carbonyl (cyclohexanecarbo-)</h3>
+    <table class="ion-table">
+      <thead><tr><th>Nhóm chức trên vòng</th><th>Tên</th></tr></thead>
+      <tbody>
+        <tr><td class="reagent">cyclohexyl–COOH</td><td>cyclohexanecarboxylic acid</td></tr>
+        <tr><td class="reagent">cyclohexyl–COOMe</td><td>methyl cyclohexanecarboxylate</td></tr>
+        <tr><td class="reagent">cyclohexyl–COCl</td><td>cyclohexanecarbonyl chloride</td></tr>
+        <tr><td class="reagent">cyclohexyl–CONHMe</td><td>N-methylcyclohexanecarboxamide</td></tr>
+        <tr><td class="reagent">cyclohexyl–CN</td><td>cyclohexanecarbonitrile</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Cách gọi "carboxy-" áp dụng khi carbon của nhóm chức không thuộc mạch/vòng chính (VD: nhóm –COOH gắn trực tiếp trên vòng nhưng vòng đã có nhóm chính khác được đánh số ưu tiên).</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Dẫn Xuất Acid Carboxylic · ThS. Nguyễn Thị Hương Giang · huonggiang@ump.edu.vn</p>
+</footer>
+
+</body>
+</html>
